@@ -96,7 +96,7 @@ button,input,select{font:inherit}
 .search:focus-within{border-color:var(--bt)}
 .search svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round}
 .search input{flex:1;min-height:44px;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
-#sort{min-height:48px;padding:0 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:16px}
+
 .songs{padding:0 max(5vw,16px) 40px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
 .tabs button{flex:none;min-height:44px;font-weight:700;cursor:pointer;color:var(--ink)}
@@ -129,14 +129,13 @@ button,input,select{font:inherit}
 .empty{padding:28px 0;text-align:center;color:var(--mute)}
 .empty p{margin:0}
 .empty button{margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
-@media (max-width:600px){.srow .wrap{gap:8px}#sort{max-width:100px}.go,.cp{min-width:48px;padding:0 10px}.row{gap:8px}}
+@media (max-width:600px){.srow .wrap{gap:8px}.go,.cp{min-width:48px;padding:0 10px}.row{gap:8px}}
 </style>
 <main>
 <div class="wrap"><div class="tabs" id="tabs"></div></div>
  <div class="srow">
   <div class="wrap">
    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="제목, 가수, 초성(ㅇㅎ)으로 찾기" autocomplete="off" aria-label="곡 검색"></label>
-   <select id="sort" aria-label="정렬"><option value="t">가나다순</option><option value="a">가수순</option><option value="c">장르순</option></select>
   </div>
  </div>
  <section class="songs" aria-label="노래 목록">
@@ -264,7 +263,7 @@ $('list').addEventListener('click',e=>{
 });
 let qt;
 $('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(render,120);});
-$('sort').addEventListener('change',e=>{st.sort=e.target.value;render();});
+
 $('reset').addEventListener('click',()=>{Object.assign(st,{cat:'전체',fav:false,q:''});$('q').value='';tabs();render();});
 $('pcopy').addEventListener('click',()=>copy(cur));
 $('proll').addEventListener('click',openPick);
